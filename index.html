@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--
+  ════════════════════════════════════════════════════════════════════════
+  TO THE MOON — SUPPORT PAGE
+  ════════════════════════════════════════════════════════════════════════
+  Use this page's public URL as the "Support URL" in App Store Connect.
+  Fonts: same 5 self-hosted files as the privacy policy — place this file
+  next to privacy-policy.html so they share the /fonts folder.
+  Update the privacy policy link below if your hosted filename differs.
+  ════════════════════════════════════════════════════════════════════════
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サポート — To The Moon</title>
+<meta name="description" content="To The Moon のサポートページです。サブスクリプション、アカウント、写真、通知、お問い合わせについて確認できます。">
+<style>
+  @font-face {
+    font-family: "Audiowide";
+    src: url("fonts/Audiowide-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --void: #050510;
+    --void-2: #0a0a1c;
+    --cyan: #21FEF0;
+    --magenta: #CF70EA;
+    --ink: #E9EBF4;
+    --dim: #9BA1B8;
+    --faint: #6A7088;
+    --hairline: rgba(233, 235, 244, 0.10);
+    --card: rgba(255, 255, 255, 0.025);
+    --max: 720px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: "Poppins", system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16.5px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 254, 240, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, rgba(207, 112, 234, 0.05), transparent 60%),
+      linear-gradient(180deg, var(--void-2) 0%, var(--void) 35%);
+  }
+  .stars, .stars-2 {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-repeat: repeat;
+  }
+  .stars {
+    background-image:
+      radial-gradient(1.4px 1.4px at 25px 35px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 110px 90px, rgba(33,254,240,0.8), transparent),
+      radial-gradient(1.2px 1.2px at 200px 160px, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 320px 60px, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.3px 1.3px at 410px 220px, rgba(207,112,234,0.75), transparent),
+      radial-gradient(1px 1px at 60px 250px, rgba(255,255,255,0.6), transparent);
+    background-size: 480px 300px;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  .stars-2 {
+    background-image:
+      radial-gradient(0.8px 0.8px at 80px 120px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(0.7px 0.7px at 240px 40px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(0.9px 0.9px at 360px 180px, rgba(33,254,240,0.45), transparent),
+      radial-gradient(0.7px 0.7px at 150px 260px, rgba(255,255,255,0.35), transparent),
+      radial-gradient(0.8px 0.8px at 430px 100px, rgba(207,112,234,0.4), transparent);
+    background-size: 520px 320px;
+    animation: twinkle 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stars, .stars-2 { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px 100px;
+  }
+
+  header {
+    padding: 100px 0 56px;
+    text-align: center;
+  }
+  .brand {
+    font-family: "Audiowide", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(33, 254, 240, 0.45);
+  }
+  h1 {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 6vw, 48px);
+    margin: 22px 0 16px;
+    letter-spacing: 0.02em;
+    background: linear-gradient(92deg, var(--cyan) 10%, #d9faff 50%, var(--magenta) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    color: var(--dim);
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+
+  .contact-card {
+    border: 1px solid rgba(33, 254, 240, 0.35);
+    border-radius: 18px;
+    background: rgba(33, 254, 240, 0.05);
+    padding: 30px 32px;
+    text-align: center;
+    margin-bottom: 70px;
+    box-shadow: 0 0 30px rgba(33, 254, 240, 0.07);
+  }
+  .contact-card .label {
+    font-family: "Audiowide", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .contact-card a.mail {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: clamp(17px, 4vw, 22px);
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(33,254,240,0.45);
+    transition: border-color 0.2s;
+    word-break: break-all;
+  }
+  .contact-card a.mail:hover { border-bottom-color: var(--cyan); }
+  .contact-card p {
+    color: var(--dim);
+    font-size: 14.5px;
+    margin-top: 14px;
+  }
+
+  h2.faq-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .faq-sub { color: var(--faint); font-size: 14.5px; margin-bottom: 28px; }
+
+  details {
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    background: var(--card);
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  details[open] { border-color: rgba(33, 254, 240, 0.35); }
+  summary {
+    cursor: pointer;
+    padding: 18px 22px;
+    font-weight: 500;
+    color: #fff;
+    list-style: none;
+    position: relative;
+    padding-right: 48px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cyan);
+    font-weight: 400;
+    font-size: 20px;
+  }
+  details[open] summary::after { content: "−"; }
+  details .a {
+    padding: 0 22px 20px;
+    color: var(--dim);
+    font-size: 15.5px;
+  }
+  details .a strong { color: var(--ink); font-weight: 500; }
+  details .a a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(33,254,240,0.3); }
+
+  /* ── FAQ section picker ─────────────────────────────────────── */
+  .picker {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .picker button {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    color: var(--dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .picker button:hover { color: var(--ink); }
+  .picker button.active-cyan {
+    color: var(--void);
+    background: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px rgba(33, 254, 240, 0.35);
+  }
+  .picker button.active-mag {
+    color: var(--void);
+    background: var(--magenta);
+    border-color: var(--magenta);
+    box-shadow: 0 0 22px rgba(207, 112, 234, 0.4);
+  }
+  [hidden] { display: none !important; }
+
+  /* Magenta variant for Habit Tracking answers */
+  details.mag[open] { border-color: rgba(207, 112, 234, 0.45); }
+  details.mag summary::after { color: var(--magenta); }
+  details.mag .a strong { color: var(--ink); }
+  details.mag .a b { color: var(--magenta); font-weight: 500; }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    margin-top: 70px;
+    padding-top: 36px;
+    text-align: center;
+    color: var(--faint);
+    font-size: 13.5px;
+  }
+  footer .brand { font-size: 12px; display: block; margin-bottom: 12px; }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  footer a:hover { color: var(--cyan); }
+
+  ::selection { background: rgba(33, 254, 240, 0.25); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+<div class="stars-2" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">To The Moon</div>
+    <h1>サポート</h1>
+    <p class="hero-sub">ご質問、不具合、フィードバック。すべて大切に確認します。</p>
+  </header>
+
+  <div class="contact-card">
+    <div class="label">お問い合わせ</div>
+    <a class="mail" href="mailto:tothemoonhabits@gmail.com">tothemoonhabits@gmail.com</a>
+    <p>ユーザー名と、必要であれば表示されている画面のスクリーンショットを添えてください。</p>
+  </div>
+
+  <h2 class="faq-title">よくある質問</h2>
+  <p class="faq-sub">トピックを選んでください。</p>
+
+  <div class="picker" role="tablist" aria-label="FAQトピック">
+    <button id="btn-common" class="active-cyan" role="tab" aria-selected="true" aria-controls="tab-common" onclick="showTab('common')">よくあるご相談</button>
+    <button id="btn-tracking" role="tab" aria-selected="false" aria-controls="tab-tracking" onclick="showTab('tracking')">習慣記録</button>
+  </div>
+
+  <div id="tab-common" role="tabpanel">
+  <details>
+    <summary>サブスクリプションの管理や解約はどうすればいいですか？</summary>
+    <div class="a">サブスクリプションと無料トライアルは、すべて Apple が直接管理しています。管理または解約するには、iPhone の<strong>設定</strong>を開き、自分の名前をタップして、<strong>サブスクリプション</strong>から To The Moon を選択してください。解約すると今後の請求は止まりますが、すでに支払い済みの期間が終わるまではプランを利用できます。私たちがお支払い情報を確認したり保存したりすることはありません。</div>
+  </details>
+
+  <details>
+    <summary>支払ったのにサブスクリプションが反映されません。どうすればいいですか？</summary>
+    <div class="a">まず、購入時と同じアカウントでサインインしていることを確認し、アプリを開き直してください。アプリ起動時にプランは自動で確認されます。それでも反映されない場合は、ユーザー名を添えて<a href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>までご連絡ください。こちらで確認します。</div>
+  </details>
+
+  <details>
+    <summary>各プランの違いは何ですか？</summary>
+    <div class="a"><strong>無料プラン</strong>では、習慣記録システム全体と最大3枚までのアルバム写真を利用できます。<strong>Comfort</strong>ではアルバム上限が365枚になり、「夢の地図」とマイルストーン写真が使えるようになります。<strong>Pro</strong>では写真枚数の制限がなくなります。現在の価格、トライアル、請求期間は、アプリ内のサブスクリプション画面に常に表示されます。</div>
+  </details>
+
+  <details>
+    <summary>アカウントを削除するにはどうすればいいですか？</summary>
+    <div class="a">アプリ内の<strong>プロフィール</strong>画面から削除できます。削除は永続的で、自動的に実行されます。習慣、記録、メモ、写真、旅、設定は私たちのサーバーから削除され、ユーザー側でも私たち側でも復元できません。アカウントに登録されているメールアドレスから、メールで削除を依頼することもできます。</div>
+  </details>
+
+  <details>
+    <summary>リマインダーが届きません。</summary>
+    <div class="a">2か所を確認してください。まずアプリ内の設定で通知が有効になっているか確認し、次に iOS の<strong>設定 → 通知 → To The Moon</strong>で通知が許可されているか確認してください。集中モードや通知の時刻指定要約を使っている場合も、リマインダーが遅れたり表示されなかったりすることがあります。</div>
+  </details>
+
+  <details>
+    <summary>自分のデータはどのように扱われますか？</summary>
+    <div class="a">習慣、記録、メモ、写真、旅はアカウントに紐づく非公開データです。アプリ内のどこでも、他のユーザーに表示されることはありません。収集するデータとその理由の詳細は、<a href="https://tothemoonhabits.github.io/ja-privacy-policy/">プライバシーポリシー</a>をご確認ください。</div>
+  </details>
+
+  <details>
+    <summary>不具合を見つけた、または機能のアイデアがあります。</summary>
+    <div class="a">ぜひお知らせください。<a href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>までメールしてください。不具合の場合は、端末モデル、iOS バージョン、発生時に行っていた操作を添えてください。いただいた報告はすべて確認します。</div>
+  </details>
+  </div>
+
+  <div id="tab-tracking" role="tabpanel" hidden>
+
+  <details class="mag">
+    <summary>ポイントはどのように計算されますか？</summary>
+    <div class="a">毎週、合計<b>100ポイント</b>が対象になります。<strong>築く</strong>リストの習慣に50ポイント、<strong>断つ</strong>リストの習慣に残りの50ポイントが配分されます。ポイントは<strong>優先度</strong>に応じて分かれ、優先度が高い習慣ほど価値が高くなります。習慣を<strong>完了</strong>として記録するとポイントを獲得し、<strong>未達成</strong>として記録するとポイントを失います。完璧な1週間は100ポイントです。</div>
+  </details>
+
+  <details class="mag">
+    <summary>習慣ごとのポイントが変わったのはなぜですか？</summary>
+    <div class="a">週ごとのポイント枠が固定されているためです。各リストは常に50ポイントをちょうど配分します。そのため、習慣を<strong>追加・削除・優先度変更</strong>すると配分が組み直され、各習慣のポイントも調整されます。同じ優先度の習慣は、予定されている日数に関係なく、1回の記録あたり同じポイントになります。</div>
+  </details>
+
+  <details class="mag">
+    <summary>今週の目標とは何ですか？</summary>
+    <div class="a">毎週ひとつだけ選ぶ特別な習慣です。<b>通常の習慣の中で最も高いポイントの3倍</b>の価値があり、その週で最も大きな差を生みます。達成すれば強い一歩になり、未達成なら大きく響きます。意図を持って選んでください。</div>
+  </details>
+
+  <details class="mag">
+    <summary>ロケット燃料とは何ですか？</summary>
+    <div class="a">勢いを示すメーターで、<b>0から3</b>まであります。習慣を完了すると燃料が増え（最大3）、未達成にすると減ります（最小0）。燃料レベルはウィジェットやアプリアイコンを含むアプリ全体に反映されるため、ホーム画面を見るだけでミッションの調子がわかります。</div>
+  </details>
+
+  <details class="mag">
+    <summary>週がリセットされると何が起きますか？</summary>
+    <div class="a">週の終わりに、完了した1週間は<strong>記録にアーカイブ</strong>されます。合計、完了数、未達成数、燃料レベルが履歴として保存されます。その後、すべての習慣が未完了の状態に戻り、新しい週が始まります。記録は残り、週はまっさらになります。</div>
+  </details>
+
+  <details class="mag">
+    <summary>記録しないまま残した習慣はどうなりますか？</summary>
+    <div class="a">未記録の日をそのままにしないでください。前日までに未チェックの習慣が残っている場合、アプリが通知します。週の終わりが近づくと警告も表示されます。予定されていた習慣を未記録のまま週の終わりまで残すと、そのポイントを失うことがあります。たとえ<strong>未達成</strong>として記録する場合でも、正直に記録することで記録が正確に保たれます。</div>
+  </details>
+
+  <details class="mag">
+    <summary>作成後に習慣をカスタマイズできますか？</summary>
+    <div class="a">できます。習慣カードをタップして展開してください。そこから<strong>色</strong>を変更したり、<strong>時間と予定日</strong>を調整したり、その習慣に紐づく<strong>メモ</strong>を書いたりできます。カスタマイズしても、その週のポイント履歴は保たれます。</div>
+  </details>
+
+  </div>
+
+  <footer>
+    <span class="brand">To The Moon</span>
+    自分を高めるものを築き、消耗させるものを断つ。<br>
+    <a href="https://tothemoonhabits.github.io/ja-privacy-policy/">プライバシーポリシー</a> · © Jesus Legardi. 無断転載を禁じます。
+  </footer>
+
+</div>
+
+<script>
+  function showTab(which) {
+    var common = which === 'common';
+    document.getElementById('tab-common').hidden = !common;
+    document.getElementById('tab-tracking').hidden = common;
+    var bc = document.getElementById('btn-common');
+    var bt = document.getElementById('btn-tracking');
+    bc.classList.toggle('active-cyan', common);
+    bc.setAttribute('aria-selected', common);
+    bt.classList.toggle('active-mag', !common);
+    bt.setAttribute('aria-selected', !common);
+  }
+</script>
+
+</body>
+</html>
